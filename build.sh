@@ -42,8 +42,8 @@ generate_installer_header() {
 set -e
 
 # bicpre 自包含安装包 (多架构)
-# 用法: sudo ./bicpre-installer.sh install
-#       sudo ./bicpre-installer.sh uninstall
+# 用法: sudo ./bicpre-installer.run install
+#       sudo ./bicpre-installer.run uninstall
 
 ACTION="${1:-help}"
 
@@ -276,7 +276,7 @@ main() {
     echo "生成安装包..."
     
     # 生成安装脚本
-    generate_installer_header > bicpre-installer.sh
+    generate_installer_header > bicpre-installer.run
     
     # 追加各架构的 so 文件
     for target in "${TARGETS[@]}"; do
@@ -284,9 +284,9 @@ main() {
         local so_path="target/$target/release/libbicpre.so"
         
         if [ -f "$so_path" ]; then
-            echo "__SO_${arch_name}__" >> bicpre-installer.sh
-            base64 "$so_path" >> bicpre-installer.sh
-            echo "__SO_${arch_name}_END__" >> bicpre-installer.sh
+            echo "__SO_${arch_name}__" >> bicpre-installer.run
+            base64 "$so_path" >> bicpre-installer.run
+            echo "__SO_${arch_name}_END__" >> bicpre-installer.run
             
             local size=$(du -h "$so_path" | cut -f1)
             echo "  添加: $arch_name ($size)"
@@ -302,17 +302,17 @@ main() {
         fi
     done
     
-    chmod +x bicpre-installer.sh
+    chmod +x bicpre-installer.run
     
     echo ""
     echo "=== 打包完成 ==="
     echo ""
-    echo "生成文件: bicpre-installer.sh"
-    echo "文件大小: $(du -h bicpre-installer.sh | cut -f1)"
+    echo "生成文件: bicpre-installer.run"
+    echo "文件大小: $(du -h bicpre-installer.run | cut -f1)"
     echo ""
     echo "使用方法:"
-    echo "  安装: sudo ./bicpre-installer.sh install"
-    echo "  卸载: sudo ./bicpre-installer.sh uninstall"
+    echo "  安装: sudo ./bicpre-installer.run install"
+    echo "  卸载: sudo ./bicpre-installer.run uninstall"
 }
 
 main
