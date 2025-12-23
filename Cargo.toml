@@ -1,0 +1,20 @@
+[package]
+name = "bicpre"
+version = "0.1.0"
+edition = "2021"
+description = "LD_PRELOAD library for mount namespace isolation (no glibc dependency)"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# 无依赖 - 纯 syscall 实现
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"
+
+[profile.dev]
+panic = "abort"
